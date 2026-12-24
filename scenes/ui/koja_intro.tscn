@@ -1,0 +1,128 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/koja_intro.gd" id="1_intro"]
+[ext_resource type="Texture2D" path="res://assets/ui/koja_studios_mark.svg" id="2_mark"]
+[ext_resource type="Shader" path="res://assets/ui/koja_atmosphere.gdshader" id="3_atmosphere"]
+[ext_resource type="Shader" path="res://assets/ui/koja_light_sweep.gdshader" id="4_sweep"]
+
+[sub_resource type="ShaderMaterial" id="AtmosphereMaterial"]
+shader = ExtResource("3_atmosphere")
+
+[sub_resource type="ShaderMaterial" id="SweepMaterial"]
+shader = ExtResource("4_sweep")
+
+[node name="KojaIntro" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("1_intro")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0118, 0.0314, 0.0824, 1)
+mouse_filter = 2
+
+[node name="Atmosphere" type="ColorRect" parent="."]
+material = SubResource("AtmosphereMaterial")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Stack" type="VBoxContainer" parent="Center"]
+custom_minimum_size = Vector2(360, 370)
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 8
+mouse_filter = 2
+
+[node name="LogoHolder" type="Control" parent="Center/Stack"]
+custom_minimum_size = Vector2(240, 240)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="Logo" type="TextureRect" parent="Center/Stack/LogoHolder"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_mark")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Sweep" type="TextureRect" parent="Center/Stack/LogoHolder"]
+material = SubResource("SweepMaterial")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_mark")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="StudioName" type="Label" parent="Center/Stack"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87, 0.92, 0.98, 1)
+theme_override_font_sizes/font_size = 38
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.16, 1)
+text = "KOJA STUDIOS"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="Tagline" type="Label" parent="Center/Stack"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.36, 0.7, 0.92, 1)
+theme_override_font_sizes/font_size = 15
+text = "A KOJA STUDIOS PRODUCTION"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="SkipHint" type="Label" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -58.0
+offset_right = 180.0
+offset_bottom = -30.0
+theme_override_colors/font_color = Color(0.47, 0.68, 0.85, 1)
+theme_override_font_sizes/font_size = 13
+text = "ANY KEY  /  TAP TO SKIP"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2

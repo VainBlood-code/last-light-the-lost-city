@@ -1,0 +1,17 @@
+# Godot 4.8 binaries & cache
+Godot_v4.8-stable_win64.exe
+Godot_v4.8-stable_win64_console.exe
+.godot/
+*.import.tmp
+
+# Blender / Python scratch
+*.blend1
+*.blend2
+__pycache__/
+*.pyc
+.backups/
+
+# Export / OS
+exports/
+.DS_Store
+Thumbs.db

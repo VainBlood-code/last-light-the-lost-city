@@ -1,0 +1,145 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/loading_screen.gd" id="1_loading"]
+[ext_resource type="Shader" path="res://assets/ui/koja_atmosphere.gdshader" id="2_atmosphere"]
+[ext_resource type="Texture2D" path="res://assets/ui/koja_studios_mark.svg" id="3_mark"]
+
+[sub_resource type="ShaderMaterial" id="AtmosphereMaterial"]
+shader = ExtResource("2_atmosphere")
+
+[sub_resource type="StyleBoxFlat" id="ProgressBackground"]
+bg_color = Color(0.012, 0.025, 0.05, 0.98)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.20, 0.43, 0.62, 0.96)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="ProgressFill"]
+bg_color = Color(0.17, 0.65, 0.93, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="LoadingScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_loading")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.008, 0.018, 0.042, 1)
+mouse_filter = 2
+
+[node name="Atmosphere" type="ColorRect" parent="."]
+material = SubResource("AtmosphereMaterial")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Stack" type="VBoxContainer" parent="Center"]
+custom_minimum_size = Vector2(440, 400)
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Logo" type="TextureRect" parent="Center/Stack"]
+custom_minimum_size = Vector2(170, 170)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("3_mark")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Brand" type="Label" parent="Center/Stack"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "LAST LIGHT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/Stack"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.39, 0.72, 0.95, 1)
+theme_override_font_sizes/font_size = 14
+text = "THE LOST CITY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="Center/Stack"]
+custom_minimum_size = Vector2(360, 14)
+layout_mode = 2
+theme_override_styles/background = SubResource("ProgressBackground")
+theme_override_styles/fill = SubResource("ProgressFill")
+size_flags_horizontal = 4
+show_percentage = false
+
+[node name="Status" type="Label" parent="Center/Stack"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.64, 0.78, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+text = "CONNECTING TO THE CITY..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ErrorBox" type="VBoxContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.7
+anchor_right = 0.5
+anchor_bottom = 0.7
+offset_left = -240.0
+offset_top = -64.0
+offset_right = 240.0
+offset_bottom = 64.0
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="ErrorMessage" type="Label" parent="ErrorBox"]
+custom_minimum_size = Vector2(480, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.56, 0.49, 1)
+theme_override_font_sizes/font_size = 16
+text = "The game scene could not be loaded."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ReturnButton" type="Button" parent="ErrorBox"]
+custom_minimum_size = Vector2(220, 46)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.91, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "RETURN TO MENU"

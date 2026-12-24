@@ -1,0 +1,18 @@
+[
+  {
+    "file": "tunnel_section.glb",
+    "tris": 212
+  },
+  {
+    "file": "lab_room.glb",
+    "tris": 120
+  },
+  {
+    "file": "store_section.glb",
+    "tris": 108
+  },
+  {
+    "file": "industrial_structure.glb",
+    "tris": 156
+  }
+]

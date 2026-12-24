@@ -1,0 +1,207 @@
+﻿{
+    "ok":  [
+               {
+                   "path":  "assets/audio/enemy_growl.ogg",
+                   "detail":  "OGG (8347 bytes)"
+               },
+               {
+                   "path":  "assets/audio/footstep.ogg",
+                   "detail":  "OGG (4538 bytes)"
+               },
+               {
+                   "path":  "assets/audio/rain_loop.ogg",
+                   "detail":  "OGG (25438 bytes)"
+               },
+               {
+                   "path":  "assets/characters/enemy_stalker.glb",
+                   "detail":  "glTF v2 (96592 bytes)"
+               },
+               {
+                   "path":  "assets/characters/survivor.glb",
+                   "detail":  "glTF v2 (137884 bytes)"
+               },
+               {
+                   "path":  "assets/environments/building_commercial.glb",
+                   "detail":  "glTF v2 (5380 bytes)"
+               },
+               {
+                   "path":  "assets/environments/building_residential.glb",
+                   "detail":  "glTF v2 (17364 bytes)"
+               },
+               {
+                   "path":  "assets/environments/road_segment.glb",
+                   "detail":  "glTF v2 (3672 bytes)"
+               },
+               {
+                   "path":  "assets/environments/sidewalk_segment.glb",
+                   "detail":  "glTF v2 (2072 bytes)"
+               },
+               {
+                   "path":  "assets/props/abandoned_car.glb",
+                   "detail":  "glTF v2 (10016 bytes)"
+               },
+               {
+                   "path":  "assets/props/dead_tree.glb",
+                   "detail":  "glTF v2 (5184 bytes)"
+               },
+               {
+                   "path":  "assets/props/streetlight.glb",
+                   "detail":  "glTF v2 (5428 bytes)"
+               },
+               {
+                   "path":  "assets/props/supply_crate.glb",
+                   "detail":  "glTF v2 (3776 bytes)"
+               },
+               {
+                   "path":  "assets/textures/asphalt_albedo.png",
+                   "detail":  "PNG (17615 bytes)"
+               },
+               {
+                   "path":  "assets/textures/asphalt_metallic.png",
+                   "detail":  "PNG (270 bytes)"
+               },
+               {
+                   "path":  "assets/textures/asphalt_normal.png",
+                   "detail":  "PNG (52754 bytes)"
+               },
+               {
+                   "path":  "assets/textures/asphalt_roughness.png",
+                   "detail":  "PNG (13406 bytes)"
+               },
+               {
+                   "path":  "assets/textures/concrete_albedo.png",
+                   "detail":  "PNG (26715 bytes)"
+               },
+               {
+                   "path":  "assets/textures/concrete_metallic.png",
+                   "detail":  "PNG (270 bytes)"
+               },
+               {
+                   "path":  "assets/textures/concrete_normal.png",
+                   "detail":  "PNG (46616 bytes)"
+               },
+               {
+                   "path":  "assets/textures/concrete_roughness.png",
+                   "detail":  "PNG (14669 bytes)"
+               },
+               {
+                   "path":  "assets/textures/fabric_albedo.png",
+                   "detail":  "PNG (19200 bytes)"
+               },
+               {
+                   "path":  "assets/textures/fabric_metallic.png",
+                   "detail":  "PNG (270 bytes)"
+               },
+               {
+                   "path":  "assets/textures/fabric_normal.png",
+                   "detail":  "PNG (29928 bytes)"
+               },
+               {
+                   "path":  "assets/textures/fabric_roughness.png",
+                   "detail":  "PNG (11251 bytes)"
+               },
+               {
+                   "path":  "assets/textures/glass_albedo.png",
+                   "detail":  "PNG (21890 bytes)"
+               },
+               {
+                   "path":  "assets/textures/glass_metallic.png",
+                   "detail":  "PNG (756 bytes)"
+               },
+               {
+                   "path":  "assets/textures/glass_normal.png",
+                   "detail":  "PNG (11703 bytes)"
+               },
+               {
+                   "path":  "assets/textures/glass_roughness.png",
+                   "detail":  "PNG (12490 bytes)"
+               },
+               {
+                   "path":  "assets/textures/plastic_albedo.png",
+                   "detail":  "PNG (19324 bytes)"
+               },
+               {
+                   "path":  "assets/textures/plastic_metallic.png",
+                   "detail":  "PNG (270 bytes)"
+               },
+               {
+                   "path":  "assets/textures/plastic_normal.png",
+                   "detail":  "PNG (21427 bytes)"
+               },
+               {
+                   "path":  "assets/textures/plastic_roughness.png",
+                   "detail":  "PNG (16978 bytes)"
+               },
+               {
+                   "path":  "assets/textures/rusted_metal_albedo.png",
+                   "detail":  "PNG (21132 bytes)"
+               },
+               {
+                   "path":  "assets/textures/rusted_metal_metallic.png",
+                   "detail":  "PNG (756 bytes)"
+               },
+               {
+                   "path":  "assets/textures/rusted_metal_normal.png",
+                   "detail":  "PNG (58577 bytes)"
+               },
+               {
+                   "path":  "assets/textures/rusted_metal_roughness.png",
+                   "detail":  "PNG (20650 bytes)"
+               },
+               {
+                   "path":  "assets/textures/soil_albedo.png",
+                   "detail":  "PNG (15677 bytes)"
+               },
+               {
+                   "path":  "assets/textures/soil_metallic.png",
+                   "detail":  "PNG (270 bytes)"
+               },
+               {
+                   "path":  "assets/textures/soil_normal.png",
+                   "detail":  "PNG (55389 bytes)"
+               },
+               {
+                   "path":  "assets/textures/soil_roughness.png",
+                   "detail":  "PNG (10843 bytes)"
+               },
+               {
+                   "path":  "assets/textures/streetlight_emission.png",
+                   "detail":  "PNG (19416 bytes)"
+               },
+               {
+                   "path":  "assets/textures/vegetation_albedo.png",
+                   "detail":  "PNG (18647 bytes)"
+               },
+               {
+                   "path":  "assets/textures/vegetation_metallic.png",
+                   "detail":  "PNG (270 bytes)"
+               },
+               {
+                   "path":  "assets/textures/vegetation_normal.png",
+                   "detail":  "PNG (37288 bytes)"
+               },
+               {
+                   "path":  "assets/textures/vegetation_roughness.png",
+                   "detail":  "PNG (15771 bytes)"
+               },
+               {
+                   "path":  "assets/textures/wood_albedo.png",
+                   "detail":  "PNG (23241 bytes)"
+               },
+               {
+                   "path":  "assets/textures/wood_metallic.png",
+                   "detail":  "PNG (270 bytes)"
+               },
+               {
+                   "path":  "assets/textures/wood_normal.png",
+                   "detail":  "PNG (51807 bytes)"
+               },
+               {
+                   "path":  "assets/textures/wood_roughness.png",
+                   "detail":  "PNG (18672 bytes)"
+               }
+           ],
+    "failed":  [
+
+               ]
+}

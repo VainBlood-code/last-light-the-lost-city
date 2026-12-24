@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environments/industrial_structure.glb" id="1_asset"]
+
+[node name="DemoIndustrial" type="Node3D"]
+
+[node name="IndustrialStructure" parent="." instance=ExtResource("1_asset")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.87, 0, 0.49, -0.14, 0.96, 0.25, -0.47, -0.28, 0.84, 6.2, 4.2, 9.5)
+
+[node name="Light" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.86, -0.35, 0.35, 0, 0.70, 0.70, -0.50, -0.61, 0.61, 0, 10, 0)
+light_energy = 1.1

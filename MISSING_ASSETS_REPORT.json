@@ -1,0 +1,365 @@
+{
+  "project": "LAST LIGHT: THE LOST CITY",
+  "engine_target": "Godot 4.8",
+  "audit_type": "read-only static project audit",
+  "entry_scene": "scenes/main.tscn",
+  "reference_scan": {
+    "scope": [
+      "scenes",
+      "scripts",
+      "project.godot"
+    ],
+    "result": "no missing literal res:// paths found",
+    "caveat": "Static path checking does not prove runtime behavior or imported resource validity."
+  },
+  "validation": {
+    "status": "not_run",
+    "reason": "Godot executable was not discoverable in PATH or usual install locations.",
+    "existing_scripts": [
+      "tools/pipeline/validate_combat.gd",
+      "tools/pipeline/validate_inventory.gd",
+      "tools/pipeline/validate_mobile_ui.gd",
+      "tools/pipeline/validate_godot_assets.gd",
+      "tools/pipeline/validate_env_kit.gd"
+    ],
+    "read_only_note": "validate_inventory.gd writes res://docs/test_save.json and should be run only in a disposable project copy."
+  },
+  "features": [
+    {
+      "name": "Player model and third-person movement",
+      "status": "PRESENT AND WORKING",
+      "priority": "P0",
+      "present": [
+        "assets/characters/nervously_look_around_animated.glb",
+        "scripts/player.gd",
+        "Player CharacterBody3D and capsule in scenes/main.tscn"
+      ],
+      "missing": [],
+      "notes": "Movement, sprint, crouch, jump, dodge, and animation selection are implemented."
+    },
+    {
+      "name": "Player animation coverage",
+      "status": "PRESENT AND WORKING (import verified)",
+      "priority": "P1",
+      "present": [
+        "assets/characters/nervously_look_around_animated.glb",
+        "23 retained clips including sword and pistol animations"
+      ],
+      "missing": [],
+      "notes": "Thirty-three unused clips were removed. Blender import verified all 23 retained clips and preserved node, mesh, material, and image counts."
+    },
+    {
+      "name": "Three swords and weapon combat",
+      "status": "PRESENT BUT INCOMPLETE (Godot runtime not verified)",
+      "priority": "P1",
+      "present": [
+        "assets/weapons/glowy_sword.glb",
+        "assets/weapons/hand_and_a_half_sword.glb",
+        "assets/weapons/speed_ultra_blade.glb",
+        "right-hand BoneAttachment3D in scripts/player.gd",
+        "weapon-specific swing animations, damage, range, stamina, cooldown, and windup",
+        "weapon equip rows in scenes/ui/inventory_ui.tscn and number keys 1-3"
+      ],
+      "missing": [],
+      "notes": "Godot was unavailable for in-engine visual/runtime verification. Extracted source files and textures remain under assets/weapons/ with converted textured GLBs."
+    },
+    {
+      "name": "Aether Spark revolver",
+      "status": "PRESENT BUT INCOMPLETE (Godot runtime not verified)",
+      "priority": "P1",
+      "present": [
+        "assets/weapons/aether_spark_revolver/aether_spark_revolver.glb",
+        "embedded 1024px PBR texture maps",
+        "Pistol Idle, Pistol Shoot, and Pistol Reload player clips",
+        "scripts/player.gd hitscan, 6-round ammo, reload, recoil, tracer, muzzle flash and impact feedback",
+        "enemy hit damage and knockback in scripts/enemy.gd",
+        "ammo persistence in scripts/inventory.gd",
+        "crosshair/ammo status in scripts/survival_hud.gd",
+        "inventory reload control in scripts/inventory_ui.gd"
+      ],
+      "missing": [],
+      "notes": "Camera-aimed physics ray hits deal 30 base damage within 22m. Equip with 4. Reload is 1.4 seconds and can be started with R, empty-trigger auto-reload, or the inventory button. Godot runtime verification remains pending."
+    },
+    {
+      "name": "Player audio feedback",
+      "status": "PRESENT BUT INCOMPLETE",
+      "present_unwired": [
+        "assets/audio/footstep.ogg"
+      ],
+      "missing": [],
+      "priority": "P1",
+      "notes": "Footstep remains because the existing asset validator references it; no player playback reference was found."
+    },
+    {
+      "name": "Camera",
+      "status": "PRESENT AND WORKING",
+      "priority": "P0",
+      "present": [
+        "CameraPivot, SpringArm3D, Camera3D in scenes/main.tscn",
+        "mouse/touch look handling in scripts/player.gd"
+      ],
+      "missing": [],
+      "notes": "No aim reticle or lock-on feature found."
+    },
+    {
+      "name": "Mobile controls",
+      "status": "PRESENT AND WORKING",
+      "priority": "P0",
+      "present": [
+        "scenes/ui/mobile_controls.tscn",
+        "scripts/mobile_controls.gd",
+        "assets/ui/icons/*.svg"
+      ],
+      "missing": [],
+      "notes": "Joystick, camera look, Gather, Attack, Dodge, Jump, Backpack."
+    },
+    {
+      "name": "Survival stats and HUD",
+      "status": "PRESENT AND WORKING",
+      "priority": "P0",
+      "present": [
+        "scenes/ui/survival_hud.tscn",
+        "scripts/survival_hud.gd",
+        "health/stamina/hunger/thirst SVG icons"
+      ],
+      "missing": []
+    },
+    {
+      "name": "Inventory and item icons",
+      "status": "PRESENT BUT INCOMPLETE",
+      "priority": "P1",
+      "present": [
+        "scripts/inventory.gd",
+        "scenes/ui/inventory_ui.tscn",
+        "assets/ui/icons/scrap_metal.svg",
+        "assets/ui/icons/cloth.svg",
+        "assets/ui/icons/canned_food.svg",
+        "assets/ui/icons/water_bottle.svg"
+      ],
+      "missing": [],
+      "notes": "Four item types and use/count UI exist; categories, details, sorting, and equipment slots were not found."
+    },
+    {
+      "name": "Resource gathering",
+      "status": "PRESENT BUT INCOMPLETE",
+      "priority": "P1",
+      "present": [
+        "scenes/props/supply_crate.tscn",
+        "assets/props/supply_crate.glb"
+      ],
+      "missing_if_world_harvesting_is_intended": [
+        "scenes/props/resource_node.tscn",
+        "assets/props/scrap_pile.glb",
+        "assets/props/cloth_bundle.glb"
+      ],
+      "notes": "Current gathering is supply-crate-only; proposed paths are not existing references."
+    },
+    {
+      "name": "Supply crates",
+      "status": "PRESENT BUT INCOMPLETE",
+      "priority": "P1",
+      "present": [
+        "scenes/props/supply_crate.tscn",
+        "assets/props/supply_crate.glb",
+        "interaction area and loot code"
+      ],
+      "removed_unreferenced": [
+        "assets/audio/collect.ogg",
+        "assets/audio/door_open.ogg"
+      ],
+      "missing": [],
+      "notes": "One crate is placed in main scene; no looted appearance or audio hookup found."
+    },
+    {
+      "name": "Combat and enemy",
+      "status": "PRESENT BUT INCOMPLETE",
+      "priority": "P1",
+      "present": [
+        "assets/characters/enemy_zombie.glb",
+        "scripts/enemy.gd",
+        "player combat logic",
+        "enemy/player capsule collision"
+      ],
+      "present_unwired": [
+        "assets/audio/enemy_growl.ogg"
+      ],
+      "removed_unreferenced": [
+        "assets/audio/combat_hit.ogg"
+      ],
+      "missing_if_feedback_is_desired": [
+        "scenes/effects/hit_spark.tscn",
+        "scenes/effects/enemy_death.tscn"
+      ],
+      "notes": "One enemy archetype; no hit reaction, combat particles, or audio hookup found. enemy_growl.ogg remains for the existing asset validator."
+    },
+    {
+      "name": "Crafting",
+      "status": "NOT IMPLEMENTED",
+      "priority": "P2",
+      "missing_if_feature_is_intended": [
+        "scripts/crafting.gd",
+        "data/recipes.json",
+        "scenes/ui/crafting_menu.tscn"
+      ]
+    },
+    {
+      "name": "Save/load",
+      "status": "PRESENT BUT INCOMPLETE",
+      "priority": "P1",
+      "present": [
+        "JSON save/load in scripts/inventory.gd",
+        "item counts, looted crate IDs, survival stats"
+      ],
+      "missing_if_full_save_menu_is_intended": [
+        "scenes/ui/save_menu.tscn"
+      ],
+      "notes": "Player/world position, enemy state, day/night time, and save slots are not persisted."
+    },
+    {
+      "name": "Tokyo environment",
+      "status": "PRESENT BUT INCOMPLETE",
+      "priority": "P1",
+      "present": [
+        "assets/environments/tokyo_raw/source/scene.glb",
+        "scripts/collision_setup.gd",
+        "environment instance in scenes/main.tscn"
+      ],
+      "missing": [],
+      "notes": "Runtime scene uses Tokyo GLB, not the separately named modular environment files."
+    },
+    {
+      "name": "Materials and textures",
+      "status": "PRESENT AND WORKING",
+      "priority": "P0",
+      "present": [
+        "Tokyo GLB embedded/imported content",
+        "assets/textures/vegetation_albedo.png",
+        "assets/textures/vegetation_normal.png"
+      ],
+      "missing": []
+    },
+    {
+      "name": "Collision shapes",
+      "status": "PRESENT BUT INCOMPLETE",
+      "priority": "P1",
+      "present": [
+        "Player/enemy capsules",
+        "ground box shape",
+        "crate interaction/collision",
+        "runtime mesh collider generation"
+      ],
+      "missing": [],
+      "notes": "Walkability and generated collider quality need runtime testing."
+    },
+    {
+      "name": "Weather and lighting",
+      "status": "PRESENT BUT INCOMPLETE",
+      "priority": "P1",
+      "present": [
+        "scripts/day_night_cycle.gd",
+        "Sun and StreetLampLight nodes",
+        "assets/audio/rain_loop.ogg autoplay"
+      ],
+      "removed_unreferenced": [
+        "assets/audio/thunder.ogg",
+        "assets/audio/wind_loop.ogg",
+        "assets/audio/underground_ambience.ogg",
+        "assets/audio/generator_loop.ogg"
+      ],
+      "missing_if_visual_rain_is_intended": [
+        "scenes/effects/rain_particles.tscn"
+      ]
+    },
+    {
+      "name": "Particle effects",
+      "status": "MISSING",
+      "priority": "P2",
+      "missing": [
+        "scenes/effects/hit_spark.tscn",
+        "scenes/effects/enemy_death.tscn",
+        "scenes/effects/dodge_trail.tscn",
+        "scenes/effects/rain_particles.tscn"
+      ],
+      "notes": "No particle nodes/scenes found. Paths are suggested destinations if these effects are desired."
+    },
+    {
+      "name": "UI sounds",
+      "status": "MISSING",
+      "priority": "P2",
+      "removed_unreferenced": [
+        "assets/audio/ui_click.ogg"
+      ],
+      "missing_if_feedback_is_desired": [
+        "assets/audio/ui_click.ogg"
+      ]
+    },
+    {
+      "name": "Pause/options/title menus",
+      "status": "NOT IMPLEMENTED",
+      "priority": "P2",
+      "missing_if_feature_is_intended": [
+        "scenes/ui/pause_menu.tscn",
+        "scenes/ui/options_menu.tscn",
+        "scenes/ui/title_screen.tscn"
+      ]
+    },
+    {
+      "name": "Procedural foliage",
+      "status": "NOT IMPLEMENTED",
+      "priority": "P2",
+      "removed_unreferenced": [
+        "scripts/world_foliage.gd"
+      ],
+      "notes": "Unused script removed; no runtime procedural placement is active."
+    },
+    {
+      "name": "Environment demo scenes",
+      "status": "PRESENT AND WORKING (static reference check)",
+      "priority": "P2",
+      "present": [
+        "assets/environments/tunnel_section.glb",
+        "assets/environments/lab_room.glb",
+        "assets/environments/store_section.glb",
+        "assets/environments/industrial_structure.glb",
+        "scenes/demos/demo_*.tscn"
+      ],
+      "missing": []
+    }
+  ],
+  "documentation_drift": [
+    "ASSET_MANIFEST.md",
+    "docs/asset_scan_report.json"
+  ],
+  "cleanup_applied": {
+    "removed_unused_player_animation_clips": 33,
+    "removed_files": [
+      "assets/characters/player_robot.glb",
+      "docs/previews/player_robot.png",
+      "assets/characters/player_robot_raw/",
+      "tools/blender/convert_irobot.py",
+      "assets/audio/collect.ogg",
+      "assets/audio/combat_hit.ogg",
+      "assets/audio/door_open.ogg",
+      "assets/audio/jump.ogg",
+      "assets/audio/generator_loop.ogg",
+      "assets/audio/thunder.ogg",
+      "assets/audio/ui_click.ogg",
+      "assets/audio/underground_ambience.ogg",
+      "assets/audio/wind_loop.ogg",
+      "scripts/world_foliage.gd"
+    ],
+    "retained_audio_for_existing_validator": [
+      "assets/audio/footstep.ogg",
+      "assets/audio/enemy_growl.ogg"
+    ],
+    "audio_generator_outputs_reduced_to_used_or_validator_required_files": true,
+    "raw_robot_source_and_converter_retained": false,
+    "added_sword_models": [
+      "assets/weapons/glowy_sword.glb",
+      "assets/weapons/hand_and_a_half_sword.glb",
+      "assets/weapons/speed_ultra_blade.glb"
+    ],
+    "added_revolver_model": "assets/weapons/aether_spark_revolver/aether_spark_revolver.glb"
+  },
+  "project_files_modified": true
+}

@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environments/tunnel_section.glb" id="1_asset"]
+
+[node name="DemoTunnel" type="Node3D"]
+
+[node name="TunnelSection" parent="." instance=ExtResource("1_asset")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.96, 0.28, 0, -0.28, 0.96, 0, 2.2, 6.2)
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+light_color = Color(1, 0.65, 0.3, 1)
+omni_range = 10.0

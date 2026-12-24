@@ -1,0 +1,304 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/mobile_controls.gd" id="1_ctrl"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/bag.svg" id="2_bag"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/gather.svg" id="3_gather"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/attack.svg" id="4_attack"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/jump.svg" id="5_jump"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/dodge.svg" id="6_dodge"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_joy_base"]
+bg_color = Color(0.025, 0.045, 0.075, 0.72)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.48, 0.66, 0.86, 0.96)
+corner_radius_top_left = 120
+corner_radius_top_right = 120
+corner_radius_bottom_right = 120
+corner_radius_bottom_left = 120
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_joy_knob"]
+bg_color = Color(0.72, 0.78, 0.88, 0.9)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.92, 0.96, 1, 0.96)
+corner_radius_top_left = 52
+corner_radius_top_right = 52
+corner_radius_bottom_right = 52
+corner_radius_bottom_left = 52
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_button"]
+bg_color = Color(0.025, 0.045, 0.075, 0.82)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5, 0.68, 0.86, 1)
+corner_radius_top_left = 72
+corner_radius_top_right = 72
+corner_radius_bottom_right = 72
+corner_radius_bottom_left = 72
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_button_hover"]
+bg_color = Color(0.07, 0.11, 0.17, 0.95)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1.0, 0.68, 0.2, 1)
+corner_radius_top_left = 72
+corner_radius_top_right = 72
+corner_radius_bottom_right = 72
+corner_radius_bottom_left = 72
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_attack"]
+bg_color = Color(0.16, 0.025, 0.035, 0.9)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.98, 0.16, 0.18, 1)
+corner_radius_top_left = 84
+corner_radius_top_right = 84
+corner_radius_bottom_right = 84
+corner_radius_bottom_left = 84
+
+[node name="MobileControls" type="CanvasLayer"]
+script = ExtResource("1_ctrl")
+max_radius = 84.0
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="JoystickArea" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 42.0
+offset_top = -286.0
+offset_right = 278.0
+offset_bottom = -50.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Base" type="Panel" parent="Root/JoystickArea"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_joy_base")
+
+[node name="Knob" type="Panel" parent="Root/JoystickArea/Base"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 70.0
+offset_right = 166.0
+offset_bottom = 166.0
+theme_override_styles/panel = SubResource("StyleBox_joy_knob")
+
+[node name="ActionGrid" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GatherBtn" type="Button" parent="Root/ActionGrid"]
+custom_minimum_size = Vector2(126, 126)
+layout_mode = 1
+anchor_left = 0.765
+anchor_top = 0.54
+anchor_right = 0.765
+anchor_bottom = 0.54
+offset_right = 126.0
+offset_bottom = 126.0
+theme_override_styles/normal = SubResource("StyleBox_button")
+theme_override_styles/hover = SubResource("StyleBox_button_hover")
+theme_override_styles/pressed = SubResource("StyleBox_button_hover")
+text = ""
+
+[node name="Icon" type="TextureRect" parent="Root/ActionGrid/GatherBtn"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 18.0
+offset_right = 92.0
+offset_bottom = 76.0
+mouse_filter = 2
+texture = ExtResource("3_gather")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Root/ActionGrid/GatherBtn"]
+layout_mode = 0
+offset_top = 82.0
+offset_right = 126.0
+offset_bottom = 115.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "GATHER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AttackBtn" type="Button" parent="Root/ActionGrid"]
+custom_minimum_size = Vector2(162, 162)
+layout_mode = 1
+anchor_left = 0.53
+anchor_top = 0.72
+anchor_right = 0.53
+anchor_bottom = 0.72
+offset_right = 162.0
+offset_bottom = 162.0
+theme_override_styles/normal = SubResource("StyleBox_attack")
+theme_override_styles/hover = SubResource("StyleBox_button_hover")
+theme_override_styles/pressed = SubResource("StyleBox_button_hover")
+text = ""
+
+[node name="Icon" type="TextureRect" parent="Root/ActionGrid/AttackBtn"]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 25.0
+offset_right = 120.0
+offset_bottom = 103.0
+mouse_filter = 2
+texture = ExtResource("4_attack")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Root/ActionGrid/AttackBtn"]
+layout_mode = 0
+offset_top = 110.0
+offset_right = 162.0
+offset_bottom = 150.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.91, 0.91, 1)
+theme_override_font_sizes/font_size = 18
+text = "ATTACK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DodgeBtn" type="Button" parent="Root/ActionGrid"]
+custom_minimum_size = Vector2(142, 142)
+layout_mode = 1
+anchor_left = 0.66
+anchor_top = 0.71
+anchor_right = 0.66
+anchor_bottom = 0.71
+offset_right = 142.0
+offset_bottom = 142.0
+theme_override_styles/normal = SubResource("StyleBox_button")
+theme_override_styles/hover = SubResource("StyleBox_button_hover")
+theme_override_styles/pressed = SubResource("StyleBox_button_hover")
+text = ""
+
+[node name="Icon" type="TextureRect" parent="Root/ActionGrid/DodgeBtn"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 18.0
+offset_right = 104.0
+offset_bottom = 84.0
+mouse_filter = 2
+texture = ExtResource("6_dodge")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Root/ActionGrid/DodgeBtn"]
+layout_mode = 0
+offset_top = 96.0
+offset_right = 142.0
+offset_bottom = 130.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "DODGE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="JumpBtn" type="Button" parent="Root/ActionGrid"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 1
+anchor_left = 0.88
+anchor_top = 0.435
+anchor_right = 0.88
+anchor_bottom = 0.435
+offset_right = 128.0
+offset_bottom = 128.0
+theme_override_styles/normal = SubResource("StyleBox_button_hover")
+theme_override_styles/hover = SubResource("StyleBox_button_hover")
+theme_override_styles/pressed = SubResource("StyleBox_button_hover")
+text = ""
+
+[node name="Icon" type="TextureRect" parent="Root/ActionGrid/JumpBtn"]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 17.0
+offset_right = 93.0
+offset_bottom = 75.0
+mouse_filter = 2
+texture = ExtResource("5_jump")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Root/ActionGrid/JumpBtn"]
+layout_mode = 0
+offset_top = 83.0
+offset_right = 128.0
+offset_bottom = 116.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
+theme_override_font_sizes/font_size = 16
+text = "JUMP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackpackBtn" type="Button" parent="Root/ActionGrid"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 1
+anchor_left = 0.88
+anchor_top = 0.03
+anchor_right = 0.88
+anchor_bottom = 0.03
+offset_right = 128.0
+offset_bottom = 128.0
+theme_override_styles/normal = SubResource("StyleBox_button_hover")
+theme_override_styles/hover = SubResource("StyleBox_button_hover")
+theme_override_styles/pressed = SubResource("StyleBox_button_hover")
+text = ""
+
+[node name="Icon" type="TextureRect" parent="Root/ActionGrid/BackpackBtn"]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 14.0
+offset_right = 93.0
+offset_bottom = 72.0
+mouse_filter = 2
+texture = ExtResource("2_bag")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Root/ActionGrid/BackpackBtn"]
+layout_mode = 0
+offset_top = 81.0
+offset_right = 128.0
+offset_bottom = 114.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
+theme_override_font_sizes/font_size = 16
+text = "BAG"
+horizontal_alignment = 1
+vertical_alignment = 1
